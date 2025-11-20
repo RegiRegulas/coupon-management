@@ -1,0 +1,89 @@
+import { z } from "zod";
+export declare const eligibilitySchema: z.ZodObject<{
+    allowedUserTiers: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    minLifetimeSpend: z.ZodOptional<z.ZodNumber>;
+    minOrdersPlaced: z.ZodOptional<z.ZodNumber>;
+    firstOrderOnly: z.ZodOptional<z.ZodBoolean>;
+    allowedCountries: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    minCartValue: z.ZodOptional<z.ZodNumber>;
+    applicableCategories: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    excludedCategories: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    minItemsCount: z.ZodOptional<z.ZodNumber>;
+}, z.core.$strict>;
+export declare const couponSchema: z.ZodObject<{
+    code: z.ZodString;
+    description: z.ZodString;
+    discountType: z.ZodEnum<{
+        FLAT: "FLAT";
+        PERCENT: "PERCENT";
+    }>;
+    discountValue: z.ZodNumber;
+    maxDiscountAmount: z.ZodOptional<z.ZodNumber>;
+    startDate: z.ZodString;
+    endDate: z.ZodString;
+    usageLimitPerUser: z.ZodOptional<z.ZodNumber>;
+    eligibility: z.ZodOptional<z.ZodObject<{
+        allowedUserTiers: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        minLifetimeSpend: z.ZodOptional<z.ZodNumber>;
+        minOrdersPlaced: z.ZodOptional<z.ZodNumber>;
+        firstOrderOnly: z.ZodOptional<z.ZodBoolean>;
+        allowedCountries: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        minCartValue: z.ZodOptional<z.ZodNumber>;
+        applicableCategories: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        excludedCategories: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        minItemsCount: z.ZodOptional<z.ZodNumber>;
+    }, z.core.$strict>>;
+}, z.core.$strip>;
+export declare const cartSchema: z.ZodObject<{
+    items: z.ZodArray<z.ZodObject<{
+        productId: z.ZodString;
+        category: z.ZodString;
+        unitPrice: z.ZodNumber;
+        quantity: z.ZodNumber;
+    }, z.core.$strip>>;
+}, z.core.$strip>;
+export declare const userContextSchema: z.ZodObject<{
+    userId: z.ZodString;
+    userTier: z.ZodString;
+    country: z.ZodString;
+    lifetimeSpend: z.ZodNumber;
+    ordersPlaced: z.ZodNumber;
+    isFirstOrder: z.ZodOptional<z.ZodBoolean>;
+}, z.core.$strip>;
+export declare const bestCouponSchema: z.ZodObject<{
+    user: z.ZodObject<{
+        userId: z.ZodString;
+        userTier: z.ZodString;
+        country: z.ZodString;
+        lifetimeSpend: z.ZodNumber;
+        ordersPlaced: z.ZodNumber;
+        isFirstOrder: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>;
+    cart: z.ZodObject<{
+        items: z.ZodArray<z.ZodObject<{
+            productId: z.ZodString;
+            category: z.ZodString;
+            unitPrice: z.ZodNumber;
+            quantity: z.ZodNumber;
+        }, z.core.$strip>>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export declare const redeemSchema: z.ZodObject<{
+    user: z.ZodObject<{
+        userId: z.ZodString;
+        userTier: z.ZodString;
+        country: z.ZodString;
+        lifetimeSpend: z.ZodNumber;
+        ordersPlaced: z.ZodNumber;
+        isFirstOrder: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>;
+    cart: z.ZodObject<{
+        items: z.ZodArray<z.ZodObject<{
+            productId: z.ZodString;
+            category: z.ZodString;
+            unitPrice: z.ZodNumber;
+            quantity: z.ZodNumber;
+        }, z.core.$strip>>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+//# sourceMappingURL=schemas.d.ts.map
